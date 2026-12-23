@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36221.1 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BMS", "BMS.csproj", "{C7A750BC-8073-4EFE-9924-76F2A235C1E1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C7A750BC-8073-4EFE-9924-76F2A235C1E1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7A750BC-8073-4EFE-9924-76F2A235C1E1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7A750BC-8073-4EFE-9924-76F2A235C1E1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7A750BC-8073-4EFE-9924-76F2A235C1E1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {AFD4748E-CE35-4B4A-990D-53B7E3DD5D76}
+	EndGlobalSection
+EndGlobal
