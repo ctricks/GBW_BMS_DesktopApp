@@ -89,3 +89,9 @@ D:\GBW\BMSDESKTOP\BMS\bin\Debug\zh-Hant\Microsoft.Data.SqlClient.Extensions.Abst
 D:\GBW\BMSDESKTOP\BMS\obj\Debug\BMS.csproj.Up2Date
 D:\GBW\BMSDESKTOP\BMS\obj\Debug\BMS.Configuration.frmConfiguration.resources
 D:\GBW\BMSDESKTOP\BMS\bin\Debug\BCrypt-Net-Next.dll
+D:\GBW\BMSDESKTOP\BMS\obj\Debug\BMS.frmMain.resources
+D:\GBW\BMSDESKTOP\BMS\obj\Debug\BMS.Accounting.ChartOfAccounts.resources
+D:\GBW\BMSDESKTOP\BMS\bin\Debug\BMS.exe.manifest
+D:\GBW\BMSDESKTOP\BMS\bin\Debug\BMS.application
+D:\GBW\BMSDESKTOP\BMS\obj\Debug\BMS.exe.manifest
+D:\GBW\BMSDESKTOP\BMS\obj\Debug\BMS.application

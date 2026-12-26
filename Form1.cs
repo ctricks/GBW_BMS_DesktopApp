@@ -14,6 +14,7 @@ namespace BMS
 {
     public partial class Form1 : Form
     {
+        public bool userlogin;
         string configpath;
         clsDatabase dbase;
         public Form1()
@@ -28,10 +29,18 @@ namespace BMS
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
-           DialogResult drClose =  MessageBox.Show("Are you sure you want to close the application?", "Close Application",MessageBoxButtons.YesNo);
-            if (drClose == DialogResult.No)
+            if (!userlogin)
             {
-                e.Cancel = true;
+                DialogResult drClose = MessageBox.Show("Are you sure you want to close the application?", "Close Application", MessageBoxButtons.YesNo);
+                if (drClose == DialogResult.No)
+                {
+                    e.Cancel = true;
+                }
+                else
+                {
+                    userlogin = true;
+                    Application.Exit();
+                }
             }
         }
 
@@ -63,8 +72,14 @@ namespace BMS
                 return;
             }
 
+            login.setLastLogin(tbUsername.Text, configpath,cbRememberMe.Checked);
 
-            MessageBox.Show("Valid User");
+            frmMain MainProgram = new frmMain();
+            MainProgram.configpath = configpath;
+            userlogin = true;
+            this.Hide();
+            MainProgram.ShowDialog();
+            userlogin = true;
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -75,6 +90,12 @@ namespace BMS
             tssServername.Text = dbase.servername().ToString();
 
             CheckDBConnection();
+
+            clsLogin login = new clsLogin();
+            string StrLastLogin = login.getLastLogin(configpath);
+            tbUsername.Text = StrLastLogin;
+            cbRememberMe.Checked = !string.IsNullOrEmpty(StrLastLogin);
+
            
         }
         private void CheckDBConnection()
@@ -96,6 +117,19 @@ namespace BMS
             frmConfig.ShowDialog();
             dbase = new clsDatabase(configpath);
             CheckDBConnection();
+        }
+
+        private void tbPassword_KeyUp(object sender, KeyEventArgs e)
+        {
+            
+        }
+
+        private void tbPassword_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == '\r')
+            {
+                btnLogin.PerformClick();
+            }
         }
     }
 }

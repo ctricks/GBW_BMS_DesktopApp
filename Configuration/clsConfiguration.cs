@@ -49,7 +49,33 @@ namespace BMS.Configuration
 
             MessageBox.Show("Configuration Saved");
 
+        }
+        public void writeSetting(string SectionValue,string KeyValue,string strValue)
+        {
+            try
+            {
+                clsFunction.IniFile ini = new clsFunction.IniFile(this.configfile);
+                ini.Write(SectionValue, KeyValue, strValue);
+            }
+            catch (Exception ex)
+            {
 
+                throw;
+            }
+        }
+        public string readSetting(string SectionValue, string KeyValue)
+        {
+            string strValue = string.Empty;
+            try
+            {
+                clsFunction.IniFile ini = new clsFunction.IniFile(this.configfile);
+                strValue = ini.Read(SectionValue, KeyValue);
+            }
+            catch (Exception ex)
+            {
+
+            }
+            return strValue;
         }
     }
 }

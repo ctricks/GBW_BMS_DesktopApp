@@ -56,6 +56,8 @@ namespace BMS.clsFunction
             Username = (iniF.Read("Database", "User"));
             Password = (iniF.Read("Database", "Password"));
 
+            MyConnString();
+
         }
 
         public clsDatabase(string servername,string databasename,string username,string password)
@@ -97,6 +99,23 @@ namespace BMS.clsFunction
                     return cmd.ExecuteNonQuery();
                 }
             }
+        }
+
+        public DataTable ExecuteDataTableviaQuery(string commandText)
+        {
+            DataTable resultTable = new DataTable();
+            using (var conn = new SqlConnection(ConnString))
+            {
+                conn.Open();
+                using (var cmd = new SqlCommand(commandText, conn))
+                {
+                    using (var da = new SqlDataAdapter(cmd))
+                    {
+                        da.Fill(resultTable);
+                    }
+                }
+            }
+            return resultTable;
         }
 
         public DataTable ExecuteDataTable(string commandText, params object[] parameters)

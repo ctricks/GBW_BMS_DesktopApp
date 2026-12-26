@@ -44,6 +44,7 @@
             this.tssServername = new System.Windows.Forms.ToolStripStatusLabel();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.accessMeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.cbRememberMe = new System.Windows.Forms.CheckBox();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.statusStrip1.SuspendLayout();
@@ -52,6 +53,7 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.cbRememberMe);
             this.groupBox1.Controls.Add(this.pictureBox1);
             this.groupBox1.Controls.Add(this.btnClear);
             this.groupBox1.Controls.Add(this.btnLogin);
@@ -79,20 +81,20 @@
             // 
             // btnClear
             // 
-            this.btnClear.Location = new System.Drawing.Point(317, 122);
+            this.btnClear.Location = new System.Drawing.Point(317, 136);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(75, 23);
-            this.btnClear.TabIndex = 5;
+            this.btnClear.TabIndex = 6;
             this.btnClear.Text = "&Clear";
             this.btnClear.UseVisualStyleBackColor = true;
             this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
             // 
             // btnLogin
             // 
-            this.btnLogin.Location = new System.Drawing.Point(230, 122);
+            this.btnLogin.Location = new System.Drawing.Point(230, 136);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(75, 23);
-            this.btnLogin.TabIndex = 4;
+            this.btnLogin.TabIndex = 5;
             this.btnLogin.Text = "&Login";
             this.btnLogin.UseVisualStyleBackColor = true;
             this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
@@ -104,6 +106,8 @@
             this.tbPassword.PasswordChar = '*';
             this.tbPassword.Size = new System.Drawing.Size(188, 22);
             this.tbPassword.TabIndex = 3;
+            this.tbPassword.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.tbPassword_KeyPress);
+            this.tbPassword.KeyUp += new System.Windows.Forms.KeyEventHandler(this.tbPassword_KeyUp);
             // 
             // tbUsername
             // 
@@ -139,7 +143,7 @@
             this.toolStripStatusLabel2,
             this.toolStripStatusLabel3,
             this.tssServername});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 177);
+            this.statusStrip1.Location = new System.Drawing.Point(0, 188);
             this.statusStrip1.Name = "statusStrip1";
             this.statusStrip1.Size = new System.Drawing.Size(475, 26);
             this.statusStrip1.TabIndex = 1;
@@ -196,11 +200,21 @@
             this.accessMeToolStripMenuItem.Text = "&AccessMe";
             this.accessMeToolStripMenuItem.Click += new System.EventHandler(this.accessMeToolStripMenuItem_Click);
             // 
+            // cbRememberMe
+            // 
+            this.cbRememberMe.AutoSize = true;
+            this.cbRememberMe.Location = new System.Drawing.Point(230, 110);
+            this.cbRememberMe.Name = "cbRememberMe";
+            this.cbRememberMe.Size = new System.Drawing.Size(119, 20);
+            this.cbRememberMe.TabIndex = 4;
+            this.cbRememberMe.Text = "&Remember me";
+            this.cbRememberMe.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(475, 203);
+            this.ClientSize = new System.Drawing.Size(475, 214);
             this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.menuStrip1);
             this.Controls.Add(this.groupBox1);
@@ -242,6 +256,7 @@
         private System.Windows.Forms.ToolStripStatusLabel tssServername;
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem accessMeToolStripMenuItem;
+        private System.Windows.Forms.CheckBox cbRememberMe;
     }
 }
 

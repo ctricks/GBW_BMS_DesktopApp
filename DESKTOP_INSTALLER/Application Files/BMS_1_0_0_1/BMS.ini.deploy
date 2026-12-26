@@ -1,0 +1,15 @@
+﻿
+[Database]
+Server=BOKLAPTOP-ANV
+DatabaseName=BMS
+User=boknoy
+Password=Letmeinpc@123
+
+[SystemSettings]
+RememberMe=Y
+LastLogin=gbwsystem@gmail.com
+LastAccess=
+ApplicationName=GBW Bookkeeping Management System
+
+[ConfigurationSettings]
+AccessKey=Letmeinpc

@@ -8,6 +8,8 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.VisualStyles;
 using System.Data;
+using BMS.Configuration;
+using System.Diagnostics.Contracts;
 
 namespace BMS.clsFunction
 {
@@ -17,6 +19,35 @@ namespace BMS.clsFunction
         clsDatabase dbProc;
         public clsLogin() { 
             
+        }
+        public string getLastLogin(string iniPath)
+        {
+            clsConfiguration config = new clsConfiguration(iniPath);
+            string result = string.Empty;
+            
+            if(config.readSetting("SystemSettings","RememberMe") == "Y")
+                result = config.readSetting("SystemSettings", "LastLogin");
+    
+            return result;
+        }
+        public void setLastLogin(string username,string iniPath,bool RememberMe)
+        {
+            try
+            {
+                clsConfiguration config = new clsConfiguration(iniPath);
+                config.writeSetting("SystemSettings", "LastLogin", username);
+                config.writeSetting("SystemSettings", "LastAccess", DateTime.Now.ToString());
+                config.writeSetting("SystemSettings", "RememberMe", RememberMe == true ? "Y":"N");
+                if (!RememberMe)
+                {
+                    config.writeSetting("SystemSettings", "LastLogin", string.Empty);
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw;
+            }
         }
         public bool validateLogin(string username, string password)
         {
